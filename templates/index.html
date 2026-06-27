@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<title>MoodMuse</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+body{
+    background:#0f172a;
+    color:white;
+}
+
+.container{
+    width:900px;
+    margin:auto;
+    padding-top:70px;
+    padding-bottom:60px;
+}
+
+h1{
+    font-size:54px;
+    font-weight:700;
+}
+
+.subtitle{
+    margin-top:10px;
+    color:#94a3b8;
+    font-size:18px;
+}
+
+.search{
+    margin-top:50px;
+    display:flex;
+    gap:15px;
+}
+
+input{
+    flex:1;
+    background:#1e293b;
+    border:none;
+    color:white;
+    padding:18px;
+    border-radius:12px;
+    font-size:16px;
+}
+
+input:focus{
+    outline:none;
+    border:1px solid #6366f1;
+}
+
+button{
+    background:#6366f1;
+    color:white;
+    border:none;
+    padding:18px 30px;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:16px;
+    transition:.3s;
+}
+
+button:hover{
+    background:#4f46e5;
+}
+
+.results{
+    margin-top:60px;
+}
+
+.card{
+
+    background:#1e293b;
+    border:1px solid #334155;
+    border-radius:18px;
+    padding:28px;
+    margin-bottom:25px;
+    transition:.3s;
+
+}
+
+.card:hover{
+
+    border-color:#6366f1;
+    transform:translateY(-4px);
+
+}
+
+.song{
+
+    font-size:28px;
+    font-weight:600;
+
+}
+
+.artist{
+
+    margin-top:8px;
+    color:#cbd5e1;
+
+}
+
+.grid{
+
+    margin-top:25px;
+
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+
+}
+
+.info{
+
+    color:#94a3b8;
+    font-size:14px;
+
+}
+
+.value{
+
+    margin-top:5px;
+    font-size:17px;
+    font-weight:600;
+
+}
+
+hr{
+
+    margin:25px 0;
+    border:none;
+    border-top:1px solid #334155;
+
+}
+
+.explanation-title{
+
+    font-size:18px;
+    font-weight:600;
+    margin-bottom:15px;
+
+}
+
+.explanation{
+
+    color:#cbd5e1;
+    line-height:1.8;
+
+}
+
+.explanation li{
+
+    margin-left:20px;
+
+}
+
+.footer{
+
+    margin-top:25px;
+
+    display:flex;
+    justify-content:space-between;
+
+}
+
+.spotify{
+
+    color:#22c55e;
+    text-decoration:none;
+
+}
+
+.spotify:hover{
+
+    text-decoration:underline;
+
+}
+
+.confidence{
+
+    color:#818cf8;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>MoodMuse</h1>
+
+<p class="subtitle">
+
+Music that understands your emotions.
+
+</p>
+
+<form method="POST">
+
+<div class="search">
+
+<input
+type="text"
+name="emotion"
+placeholder="Describe how you're feeling..."
+required>
+
+<button type="submit">
+
+Analyze Mood
+
+</button>
+
+</div>
+
+</form>
+
+{% if songs is not none %}
+
+<div class="results">
+
+{% for song in songs.values %}
+
+<div class="card">
+
+<div class="song">
+
+{{ song[0] }}
+
+</div>
+
+<div class="artist">
+
+{{ song[1] }}
+
+</div>
+
+<div class="grid">
+
+<div>
+
+<div class="info">
+
+Genre
+
+</div>
+
+<div class="value">
+
+{{ song[2] }}
+
+</div>
+
+</div>
+
+<div>
+
+<div class="info">
+
+Detected Emotion
+
+</div>
+
+<div class="value">
+
+{{ song[4] }}
+
+</div>
+
+</div>
+
+<div>
+
+<div class="info">
+
+Popularity
+
+</div>
+
+<div class="value">
+
+{{ song[3] }}
+
+</div>
+
+</div>
+
+<div>
+
+<div class="info">
+
+Recommendation Confidence
+
+</div>
+
+<div class="value confidence">
+
+{{ "%.0f"|format(song[8]*100) }}%
+
+</div>
+
+</div>
+
+</div>
+
+<hr>
+
+<div class="explanation-title">
+
+Why was this recommended?
+
+</div>
+
+<ul class="explanation">
+
+{% for reason in song[9] %}
+
+<li>{{ reason }}</li>
+
+{% endfor %}
+
+</ul>
+
+<div class="footer">
+
+<a href="#" class="spotify">
+
+Open in Spotify →
+
+</a>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endif %}
+
+</div>
+
+</body>
+
+</html>
